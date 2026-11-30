@@ -6,7 +6,7 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import Dashboard from "@/pages/Dashboard"
 import CustomersList from "./pages/CustomersList"
 import CategoriesList from "./pages/CategoriesList"
-import NotFound from "./pages/Notfound"
+import NotFound from "./pages/notfound"
 
 export default function App() {
   return (
