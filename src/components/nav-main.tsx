@@ -1,3 +1,5 @@
+import { Link } from "react-router"
+
 import { Button } from "@/components/ui/button"
 import {
   SidebarGroup,
@@ -44,7 +46,10 @@ export function NavMain({
         <SidebarMenu>
           {items.map((item) => (
             <SidebarMenuItem key={item.title}>
-              <SidebarMenuButton tooltip={item.title}>
+              <SidebarMenuButton
+                tooltip={item.title}
+                render={<Link to={item.url} />}
+              >
                 {item.icon}
                 <span>{item.title}</span>
               </SidebarMenuButton>
