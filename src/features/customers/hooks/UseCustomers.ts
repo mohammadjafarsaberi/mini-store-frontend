@@ -1,39 +1,16 @@
 import { useQuery } from "@tanstack/react-query"
 
+import type { Customer } from "@/features/customers/type"
 import api from "@/lib/api"
+import type { PaginatedResponse, PaginationParams } from "@/lib/pagination"
+
+export type { PaginatedResponse } from "@/lib/pagination"
 
 /**
  * Pagination and sorting params accepted by the `/Customers` route.
  */
-export interface CustomersParams {
-  PageNumber?: number
-  PageSize?: number
+export interface CustomersParams extends PaginationParams {
   Sort?: string
-}
-
-/**
- * A customer as returned by the `/Customers` route.
- */
-export interface Customer {
-  id: number
-  fullName: string
-  email: string
-  phone: string
-}
-
-/**
- * Paginated response envelope returned by the `/Customers` route.
- */
-export interface PaginatedResponse<T> {
-  items: T[]
-  pageNumber: number
-  pageSize: number
-  totalCount: number
-  totalPages: number
-  firstPageUrl?: string | null
-  lastPageUrl?: string | null
-  nextPageUrl?: string | null
-  previousPageUrl?: string | null
 }
 
 export const CUSTOMERS_QUERY_KEY = "customers"
